@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyttårsaftens dummeste</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/900.css">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: #12082e; color: #fff; font-family: Arial, sans-serif; text-align: center; }
+#status { position: fixed; top: 10px; right: 14px; font-size: 14px; color: #ffd21f; z-index: 20; }
+
+/* ---------- TV ---------- */
+#tv { position: relative; height: 100%; overflow: hidden; font-family: Unbounded, 'Arial Black', Arial, sans-serif; }
+#tv div, #tv span { position: absolute; }
+.straale { left: 50%; bottom: -20vh; width: 26vh; height: 150vh; margin-left: -13vh; opacity: .16; transform-origin: 50% 100%; animation: sveip 11s ease-in-out infinite alternate; }
+.smell { width: 40vh; height: 40vh; margin: -20vh 0 0 -20vh; opacity: 0; animation: smell 4.5s ease-out infinite; }
+.smell svg { width: 100%; height: 100%; }
+.dryss { top: -4vh; width: 1.1vh; height: 2.4vh; animation: dryss 9s linear infinite; }
+#gulv { left: 0; right: 0; bottom: 0; height: 15vh; background: rgba(0,0,0,.35); }
+
+#tittel { top: 4.5vh; left: 0; right: 0; font-size: 6.6vh; line-height: 1.2; white-space: nowrap; }
+#tittel span { position: relative; display: inline-block; animation: hopp 3.6s ease-in-out infinite; }
+#vinner { top: 14vh; left: 0; right: 0; font-size: 4vh; color: #fff; opacity: 0; }
+#vinner.vis { opacity: 1; animation: stempel .6s ease-out; }
+
+#scene { left: 0; right: 0; bottom: 7vh; height: 66vh; }
+.plass { bottom: 0; width: 28vh; height: 60vh; margin-left: -16vh; animation: opp .9s cubic-bezier(.2,1.4,.4,1) both; }
+.pod { left: 0; top: 0; width: 100%; height: 100%; transition: transform .8s ease-in; }
+.foran { left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.topp { left: 0; top: -4vh; width: 100%; height: 4vh; transform: skewX(-45deg); transform-origin: 0 100%; }
+.side { left: 100%; top: 0; width: 4vh; height: 100%; transform: skewY(-45deg); transform-origin: 0 0; }
+.bit { width: 2vh; height: .8vh; }
+.glod { left: -6vh; top: -4vh; width: 40vh; height: 52vh; opacity: .75; animation: puls 2.4s ease-in-out infinite; }
+.ramme { left: 8vh; top: 4.5vh; width: 12vh; height: 37vh; padding: 0; }
+.lampe { left: 1vh; top: 1vh; right: 1vh; bottom: 1vh; overflow: hidden; transition: background-color .35s; }
+.lampe .skinn { left: -50%; top: -40%; width: 200%; height: 5vh; background: rgba(255,255,255,.4); transform: rotate(-25deg); animation: skinn 3.2s ease-in-out infinite; }
+.figur { left: 2vh; top: 10vh; width: 24vh; height: 24vh; }
+.figur svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.skilt { left: -1.5vh; bottom: 5vh; width: 31vh; height: 9.5vh; line-height: 9.5vh; white-space: nowrap; transform: rotate(-2deg); z-index: 3; }
+.blits { left: 0; top: 0; width: 100%; height: 100%; background: #fff; opacity: 0; z-index: 4; }
+.utstempel { left: -3vh; top: 17vh; width: 34vh; height: 13vh; line-height: 11.4vh; font-size: 9vh; border: .8vh solid #fff; background: #ff1f4b; color: #fff; opacity: 0; z-index: 5; transform: rotate(-12deg); }
+.gnist { left: 14vh; top: 23vh; width: 1.8vh; height: 1.8vh; opacity: 0; z-index: 6; }
+
+/* tilstander */
+.fare .glod { animation-duration: .7s; }
+.fare .ramme { animation: skjelv .5s linear infinite; }
+.ute .pod { transform: translateY(9vh); }
+.ute .foran, .ute .topp, .ute .side { opacity: .38; }
+.ute .glod, .ute .skinn { display: none; }
+.ute .utstempel { opacity: 1; }
+.vant .pod { animation: dans .8s ease-in-out infinite alternate; }
+
+/* hendelser */
+.treff .pod { animation: rist .6s linear; }
+.treff .blits { animation: blits .5s ease-out; }
+.treff .gnist { animation: gnist .9s ease-out; }
+.treff.ute .utstempel { animation: stempel .55s .25s ease-in both; }
+.opptur .pod { animation: sprett .6s ease-out; }
+
+@keyframes sveip { from { transform: rotate(-38deg); } to { transform: rotate(38deg); } }
+@keyframes smell { 0% { transform: scale(.05); opacity: 0; } 8% { opacity: 1; } 45% { opacity: .8; } 65%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes dryss { from { transform: translateY(0) rotate(0); } to { transform: translateY(110vh) rotate(900deg); } }
+@keyframes hopp { 0%, 80%, 100% { transform: translateY(0) rotate(0); } 88% { transform: translateY(-1.8vh) rotate(-5deg); } 94% { transform: translateY(.4vh) rotate(2deg); } }
+@keyframes opp { from { transform: translateY(85vh); } to { transform: translateY(0); } }
+@keyframes puls { 0%, 100% { opacity: .4; } 50% { opacity: .9; } }
+@keyframes skinn { 0%, 30% { transform: translateY(-8vh) rotate(-25deg); } 75%, 100% { transform: translateY(65vh) rotate(-25deg); } }
+@keyframes skjelv { 0%, 100% { transform: translate(0,0); } 25% { transform: translate(.25vh,-.2vh); } 50% { transform: translate(-.25vh,.2vh); } 75% { transform: translate(.2vh,.2vh); } }
+@keyframes rist { 0%, 100% { transform: translateX(0) rotate(0); } 15% { transform: translateX(-2.4vh) rotate(-4deg); } 35% { transform: translateX(2.2vh) rotate(4deg); } 55% { transform: translateX(-1.4vh) rotate(-2deg); } 75% { transform: translateX(1vh) rotate(1deg); } }
+@keyframes blits { from { opacity: .95; } to { opacity: 0; } }
+@keyframes gnist { from { opacity: 1; transform: translate(0,0) rotate(0); } to { opacity: 0; } }
+@keyframes stempel { 0% { opacity: 0; transform: rotate(-30deg) scale(3); } 60% { opacity: 1; transform: rotate(-12deg) scale(.9); } 100% { opacity: 1; } }
+@keyframes sprett { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6vh); } 75% { transform: translateY(1vh); } }
+@keyframes dans { from { transform: translateY(0) rotate(-2.5deg); } to { transform: translateY(-4vh) rotate(2.5deg); } }
+
+/* ---------- Mobil ---------- */
+#mobil { display: none; max-width: 480px; margin: 0 auto; padding: 36px 14px 20px; }
+.spiller { background: #24125a; padding: 10px; margin-bottom: 12px; }
+.spiller input { width: 100%; height: 44px; border: 0; border-radius: 0; padding: 0 12px; font-size: 18px; font-weight: bold; background: #fff; color: #111; margin-bottom: 8px; }
+.rad { display: flex; }
+button { border: 0; border-radius: 0; font-size: 18px; font-weight: bold; touch-action: manipulation; transition: transform .1s; }
+button:active { transform: scale(.95); }
+button:disabled { opacity: .35; }
+.minus { flex: 1; height: 66px; margin-right: 8px; color: #111; }
+.pluss { width: 70px; background: #4b2fa8; color: #fff; }
+#nytt { width: 100%; height: 56px; background: #ffd21f; color: #111; }
+</style>
+</head>
+<body>
+<div id="status">Kobler til...</div>
+<div id="tv"></div>
+<div id="mobil"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
+<script>
+// ===== DITT DESIGN: endre her =====
+var DESIGN = {
+  tittel: 'NYTTÅRSAFTENS DUMMESTE',
+  symbol: 'rektangel',        // rektangel, stjerne, hjerte, glass, rakett, hjerne, esel eller lyspære
+  tittelfarge: '#ffd21f',
+  bakgrunnTopp: '#12082e',
+  bakgrunnBunn: '#5a1fa8',
+  boksForan: '#ffc914',
+  boksSide: '#d98a00',
+  boksTopp: '#ffe677',
+  felt: '#160a36',            // rammen rundt lampen
+  skilt: '#ffffff',           // navneskiltet
+  navn: '#160a36',
+  liv3: '#1fe04b',
+  liv2: '#ffe600',
+  liv1: '#ff2d2d',
+  ute: '#050505',
+  konfetti: true,             // konfetti på boksene: true eller false
+  fyrverkeri: true            // fyrverkeri og dryss: true eller false
+};
+// ==================================
+
+var ROM = 'lys-bb2bbf862fc3b2f42225';   // må være unik for ditt spill
+var MAKS = 3;
+var SERVERE = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+
+var erMobil = location.hash === '#mobil';
+var data = { v: 0, liv: [MAKS, MAKS, MAKS, MAKS], navn: ['', '', '', ''] };
+var FARGE = [DESIGN.ute, DESIGN.liv1, DESIGN.liv2, DESIGN.liv3];   // ute, 1 liv, 2 liv, 3 liv
+var klar = false, klienter = [], vist = [], ur = [];
+function el(id) { return document.getElementById(id); }
+function navn(i) { return (data.navn && data.navn[i]) || 'Spiller ' + (i + 1); }
+
+function stjerne(x, y, ytre, indre, antall) {
+  var p = [], i, r, v;
+  for (i = 0; i < antall * 2; i++) {
+    r = i % 2 ? indre : ytre;
+    v = Math.PI * i / antall - Math.PI / 2;
+    p.push((x + r * Math.cos(v)).toFixed(1) + ',' + (y + r * Math.sin(v)).toFixed(1));
+  }
+  return p.join(' ');
+}
+
+function symbol(n) {      // n = antall liv igjen
+  var former = {
+    hjerte: 'M125 285 C40 225 42 135 90 135 C110 135 121 148 125 162 C129 148 140 135 160 135 C208 135 210 225 125 285 Z',
+    glass: 'M88 122 H162 C166 180 156 214 131 220 V270 H158 V282 H92 V270 H119 V220 C94 214 84 180 88 122 Z',
+    rakett: 'M125 112 C152 138 158 175 154 215 L176 250 L150 243 L143 262 H107 L100 243 L74 250 L96 215 C92 175 98 138 125 112 Z M125 270 L138 270 L125 298 L112 270 Z'
+  };
+  var strek = ' fill="none" stroke="' + DESIGN.felt + '" stroke-width="7" stroke-linecap="round"';
+  var h = '', i, v, a;
+  if (former[DESIGN.symbol]) return '<path d="' + former[DESIGN.symbol] + '"/>';
+
+  if (DESIGN.symbol === 'hjerne') {          // krymper for hvert liv
+    v = [.4, .58, .78, 1][n];
+    var c = [[78, 200, 30], [92, 168, 30], [125, 152, 30], [160, 166, 30], [175, 200, 28], [160, 228, 25], [125, 205, 50], [90, 226, 25]];
+    for (i = 0; i < c.length; i++) h += '<circle cx="' + c[i][0] + '" cy="' + c[i][1] + '" r="' + c[i][2] + '"/>';
+    return '<g transform="translate(125 205) scale(' + v + ') translate(-125 -198)">' + h +
+      '<path d="M125 235 L160 235 L150 278 L134 278 Z"/>' +
+      '<path d="M125 128 C112 148 138 160 122 180 M66 192 C84 184 92 196 88 210 M92 158 C104 160 108 172 100 182 M150 150 C146 166 160 172 170 166 M148 196 C162 188 172 198 186 194 M112 206 C124 196 138 206 132 222 M100 238 C116 232 140 244 168 226"' + strek + '/></g>';
+  }
+
+  if (DESIGN.symbol === 'esel') {            // ørene faller for hvert liv
+    a = [140, 100, 55, 14][n];
+    h = '<ellipse cx="0" cy="-38" rx="15" ry="42"/><ellipse cx="0" cy="-38" rx="6" ry="27" fill="' + DESIGN.felt + '"/>';
+    return '<g transform="translate(100 172) rotate(' + -a + ')">' + h + '</g><g transform="translate(150 172) rotate(' + a + ')">' + h + '</g>' +
+      '<path d="M88 180 C88 145 162 145 162 180 L156 250 C156 300 94 300 94 250 Z"/>' +
+      '<ellipse cx="125" cy="262" rx="38" ry="27" stroke="' + DESIGN.felt + '" stroke-width="5"/>' +
+      '<path d="M112 256 V260 M138 256 V260' + (n > 1 ? ' M108 272 Q125 284 142 272' : ' M110 278 Q125 268 140 278') + '"' + strek + '/>' +
+      (n ? '<circle cx="109" cy="200" r="13" fill="#fff"/><circle cx="141" cy="200" r="13" fill="#fff"/><circle cx="113" cy="203" r="6" fill="#111"/><circle cx="137" cy="203" r="6" fill="#111"/>'
+         : '<path d="M101 192 L117 208 M117 192 L101 208 M133 192 L149 208 M149 192 L133 208" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>');
+  }
+
+  if (DESIGN.symbol === 'lyspære') {         // færre stråler for hvert liv
+    var antall = [0, 3, 5, 9][n];
+    for (i = 0; i < antall; i++) {
+      v = antall === 1 ? 0 : (-120 + 240 * i / (antall - 1));
+      h += '<rect x="121" y="107" width="8" height="24" rx="4" transform="rotate(' + v + ' 125 193)"/>';
+    }
+    return h + '<path d="M125 140 C94 140 74 163 74 191 C74 220 100 228 102 250 H148 C150 228 176 220 176 191 C176 163 156 140 125 140 Z"/>' +
+      '<rect x="103" y="256" width="44" height="11" rx="5"/><rect x="108" y="271" width="34" height="11" rx="5"/>' +
+      '<path d="M112 246 L106 200 L119 212 L125 198 L131 212 L144 200 L138 246"' + strek + '/>';
+  }
+  return '<polygon points="' + stjerne(125, 205, 96, 56, 12) + '"/>';
+}
+
+function rakett(x, y, r, farge) {
+  var h = '', i, v;
+  for (i = 0; i < 16; i++) {
+    v = Math.PI * i / 8;
+    h += '<line x1="' + (x + r * .35 * Math.cos(v)) + '" y1="' + (y + r * .35 * Math.sin(v)) + '" x2="' + (x + r * Math.cos(v)) + '" y2="' + (y + r * Math.sin(v)) + '" stroke="' + farge + '" stroke-width="4" stroke-linecap="round"/>';
+  }
+  return h;
+}
+
+var FEST = ['#ff4fa3', '#35b6ff', '#ffffff', '#a45cff', '#ff7a2b', '#ffd21f'];
+function boks(klasse, stil, inni) { return '<div class="' + klasse + '" style="' + stil + '">' + (inni || '') + '</div>'; }
+
+function byggTv() {
+  var h = '', i, k, v, x, y, inn, D = DESIGN;
+  el('tv').style.background = 'linear-gradient(' + D.bakgrunnTopp + ',' + D.bakgrunnBunn + ')';
+  for (i = 0; i < 4; i++) h += boks('straale', 'background:linear-gradient(transparent,' + FEST[i] + ');animation-delay:-' + i * 5.3 + 's');
+  if (D.fyrverkeri) {
+    var steder = [[11, 24], [88, 20], [30, 34], [70, 32], [50, 26], [95, 50], [5, 55]];
+    for (i = 0; i < steder.length; i++) {
+      h += boks('smell', 'left:' + steder[i][0] + '%;top:' + steder[i][1] + '%;animation-delay:' + (i * 1.7 % 4.5) + 's',
+        '<svg viewBox="-100 -100 200 200">' + rakett(0, 0, 92, FEST[i % 6]) + rakett(0, 0, 50, '#fff') + '</svg>');
+    }
+    for (i = 0; i < 26; i++) h += boks('dryss', 'left:' + (i * 37 % 100) + '%;background:' + FEST[i % 6] + ';animation-delay:-' + (i * 2.3 % 9) + 's;animation-duration:' + (7 + i % 5) + 's');
+  }
+  h += '<div id="gulv"></div><div id="tittel" style="color:' + D.tittelfarge + '">';
+  for (i = 0; i < D.tittel.length; i++) h += D.tittel[i] === ' ' ? '&nbsp;' : '<span style="animation-delay:' + i * .07 + 's">' + D.tittel[i] + '</span>';
+  h += '</div><div id="vinner"></div><div id="scene">';
+
+  for (i = 0; i < 4; i++) {
+    inn = '';
+    if (D.konfetti) for (k = 0; k < 26; k++) {
+      x = k % 2 ? 21.5 + (k * 1.9 % 5) : .8 + (k * 1.7 % 4.5); y = 2 + k * 2.2;
+      inn += boks('bit', 'left:' + x + 'vh;top:' + y + 'vh;background:' + FEST[(k + i) % 5] + ';transform:rotate(' + (k * 67 + i * 40) % 180 + 'deg)');
+    }
+    var p = boks('topp', 'background:' + D.boksTopp) + boks('side', 'background:' + D.boksSide) +
+      boks('foran', 'background:' + D.boksForan, inn) + '<div class="glod" id="g' + i + '"></div>';
+    if (D.symbol === 'rektangel') p += boks('ramme', 'background:' + D.felt, '<div class="lampe" id="s' + i + '"><div class="skinn"></div></div>');
+    else p += '<div class="figur"><svg viewBox="17 97 216 216"><circle cx="125" cy="205" r="104" fill="' + D.felt + '"/><g id="s' + i + '"></g></svg></div>';
+    p += '<div class="skilt" id="n' + i + '" style="background:' + D.skilt + ';color:' + D.navn + '"></div><div class="blits"></div><div class="utstempel">UTE</div>';
+    for (k = 0; k < 14; k++) p += boks('gnist', 'background:' + FEST[k % 6]);
+    h += '<div class="plass" id="l' + i + '" style="left:' + (14 + i * 24) + '%;animation-delay:' + i * .15 + 's"><div class="pod">' + p + '</div></div>';
+  }
+  el('tv').innerHTML = h + '</div>';
+
+  // egen retning for hver gnist
+  var css = '';
+  for (k = 0; k < 14; k++) {
+    v = Math.PI * 2 * k / 14; x = (k % 2 ? 34 : 24);
+    css += '@keyframes gn' + k + '{from{opacity:1;transform:translate(0,0)}to{opacity:0;transform:translate(' + (x * Math.cos(v)).toFixed(1) + 'vh,' + (x * Math.sin(v)).toFixed(1) + 'vh) rotate(500deg)}}' +
+      '.treff .gnist:nth-last-child(' + (k + 1) + '){animation-name:gn' + k + '}';
+  }
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+}
+
+function byggMobil() {
+  var h = '';
+  for (var i = 0; i < 4; i++) {
+    h += '<div class="spiller"><input id="i' + i + '" maxlength="14" autocomplete="off" placeholder="Navn på spiller ' + (i + 1) + '" oninput="nyttNavn(' + i + ')" disabled>' +
+      '<div class="rad"><button class="minus" id="m' + i + '" onclick="endre(' + i + ',-1)"></button><button class="pluss" id="p' + i + '" onclick="endre(' + i + ',1)">+1</button></div></div>';
+  }
+  el('mobil').innerHTML = h + '<button id="nytt" onclick="nytt()">Nytt spill</button>';
+}
+
+function hendelse(i, klasse) {
+  var e = el('l' + i);
+  e.classList.remove('treff'); e.classList.remove('opptur');
+  void e.offsetWidth;                         // starter animasjonen på nytt
+  e.classList.add(klasse);
+  clearTimeout(ur[i]);
+  ur[i] = setTimeout(function () { e.classList.remove(klasse); }, 1100);
+}
+
+function tegnTv() {
+  var igjen = [], i, n, t, e, s;
+  for (i = 0; i < 4; i++) if (data.liv[i] > 0) igjen.push(i);
+  for (i = 0; i < 4; i++) {
+    n = data.liv[i]; e = el('l' + i); s = el('s' + i); t = el('n' + i);
+    t.textContent = navn(i);
+    t.style.fontSize = Math.min(4.2, 34 / navn(i).length) + 'vh';
+    e.classList[n === 0 ? 'add' : 'remove']('ute');
+    e.classList[n === 1 ? 'add' : 'remove']('fare');
+    e.classList[igjen.length === 1 && n ? 'add' : 'remove']('vant');
+    if (vist[i] === n) continue;
+    if (klar && vist[i] !== undefined) hendelse(i, n < vist[i] ? 'treff' : 'opptur');
+    vist[i] = n;
+    el('g' + i).style.background = 'radial-gradient(closest-side,' + FARGE[n] + ',transparent)';
+    if (DESIGN.symbol === 'rektangel') s.style.backgroundColor = FARGE[n];
+    else { s.setAttribute('fill', FARGE[n]); s.innerHTML = symbol(n); }
+  }
+  el('vinner').textContent = igjen.length === 1 ? 'VINNER: ' + navn(igjen[0]).toUpperCase() : '';
+  el('vinner').className = igjen.length === 1 ? 'vis' : '';
+}
+
+function tegn() {
+  if (!erMobil) return tegnTv();
+  for (var i = 0; i < 4; i++) {
+    var n = data.liv[i], felt = el('i' + i), m = el('m' + i);
+    if (klar) felt.disabled = false;
+    if (document.activeElement !== felt) felt.value = (data.navn && data.navn[i]) || '';
+    m.innerHTML = n ? 'Fjern liv (' + n + ' igjen)' : 'UTE';
+    m.style.background = n ? FARGE[n] : '#000';
+    m.style.color = n ? '#111' : '#fff';
+    m.disabled = !klar || n === 0;
+    el('p' + i).disabled = !klar || n === MAKS;
+  }
+  el('nytt').disabled = !klar;
+}
+
+function send() {
+  klienter.forEach(function (k) {
+    if (k.connected) k.publish(ROM, JSON.stringify(data), { retain: true, qos: 1 });
+  });
+}
+function lagre(liv, navneliste) {
+  data = { v: Math.max(Date.now(), data.v + 1), liv: liv, navn: navneliste || data.navn || ['', '', '', ''] };
+  tegn(); send();
+}
+function endre(i, d) {
+  var liv = data.liv.slice();
+  liv[i] = Math.max(0, Math.min(MAKS, liv[i] + d));
+  lagre(liv);
+}
+function nyttNavn(i) {
+  var liste = (data.navn || ['', '', '', '']).slice();
+  liste[i] = el('i' + i).value;
+  lagre(data.liv, liste);
+}
+function nytt() { if (confirm('Gi alle 3 liv igjen? Navnene blir stående.')) lagre([MAKS, MAKS, MAKS, MAKS]); }
+
+function visStatus() {
+  var ok = klienter.some(function (k) { return k.connected; });
+  el('status').innerHTML = ok ? '' : 'Kobler til...';
+  if (!ok && klar) { klar = false; tegn(); }
+}
+
+if (erMobil) {
+  el('tv').style.display = 'none';
+  el('mobil').style.display = 'block';
+  byggMobil();
+} else {
+  byggTv();
+}
+tegn();
+
+SERVERE.forEach(function (url) {
+  var k = mqtt.connect(url, { reconnectPeriod: 2000, connectTimeout: 8000 });
+  klienter.push(k);
+  k.on('connect', function () {
+    k.subscribe(ROM, { qos: 1 });
+    visStatus();
+    setTimeout(function () {           // vent på lagret stilling først
+      if (!k.connected) return;
+      klar = true; tegn();
+      if (erMobil && data.v) send();
+    }, 1500);
+  });
+  k.on('close', visStatus);
+  k.on('error', function () {});
+  k.on('message', function (t, m) {
+    var ny;
+    try { ny = JSON.parse(m.toString()); } catch (e) { return; }
+    if (!ny || !ny.liv || ny.liv.length !== 4) return;
+    if (ny.v > data.v) { data = ny; tegn(); }
+    else if (ny.v < data.v && erMobil) send();
+  });
+});
+</script>
+</body>
+</html>
