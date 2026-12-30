@@ -74,6 +74,9 @@ body { background: #12082e; color: #fff; font-family: Arial, sans-serif; text-al
 @keyframes sprett { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6vh); } 75% { transform: translateY(1vh); } }
 @keyframes dans { from { transform: translateY(0) rotate(-2.5deg); } to { transform: translateY(-4vh) rotate(2.5deg); } }
 
+#full { display: none; position: fixed; right: 1.6vh; bottom: 1.2vh; z-index: 20; height: 4.6vh; padding: 0 1.8vh; font-size: 2vh; line-height: 4.6vh; background: #ffd21f; color: #160a36; cursor: pointer; }
+#full:focus { outline: .4vh solid #fff; }
+
 /* ---------- Mobil ---------- */
 #mobil { display: none; max-width: 480px; margin: 0 auto; padding: 36px 14px 20px; }
 .spiller { background: #24125a; padding: 10px; margin-bottom: 12px; }
@@ -91,6 +94,7 @@ button:disabled { opacity: .35; }
 <div id="status">Kobler til...</div>
 <div id="tv"></div>
 <div id="mobil"></div>
+<button id="full" type="button" onclick="fullskjerm()">&#x26F6; Fullskjerm</button>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
 <script>
@@ -314,6 +318,19 @@ function visStatus() {
   el('status').innerHTML = ok ? '' : 'Kobler til...';
   if (!ok && klar) { klar = false; tegn(); }
 }
+
+// ---------- Fullskjerm (bare på TV-en) ----------
+function iFull() { return document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || document.mozFullScreenElement || document.msFullscreenElement; }
+function visFull() { el('full').style.display = erMobil || iFull() ? 'none' : 'block'; }
+function ikkeFull() { el('full').textContent = 'Fullskjerm støttes ikke her'; }
+function fullskjerm() {
+  var d = document.documentElement;
+  var f = d.requestFullscreen || d.webkitRequestFullscreen || d.webkitRequestFullScreen || d.mozRequestFullScreen || d.msRequestFullscreen;
+  if (!f) return ikkeFull();
+  try { var p = f.call(d); if (p && p['catch']) p['catch'](ikkeFull); } catch (e) { ikkeFull(); }
+}
+['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(function (n) { document.addEventListener(n, visFull); });
+visFull();
 
 if (erMobil) {
   el('tv').style.display = 'none';
