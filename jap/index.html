@@ -188,7 +188,7 @@ function tegnMobil() {
     h += '<button class="stor" onclick="angre()"' + (klar && forrige ? '' : ' disabled') + '>Angre siste poeng</button>';
     h += '<button class="stor fas" onclick="fasit()"' + (klar && !data.fasit ? '' : ' disabled') + '>Vis svaret på TV</button>';
     h += '<button class="stor til" onclick="tilbake()"' + av + '>Tilbake til brettet</button>';
-    h += '<button class="stor" onclick="lukk()"' + av + '>Lukk uten å bruke spørsmålet</button>';
+    h += '<button class="stor" onclick="fjern()"' + av + '>Ingen klarte det: fjern fra brettet</button>';
   } else {
     h += '<div class="mb">';
     for (k = 0; k < 5; k++) {
@@ -215,8 +215,8 @@ function fasit() { endre(function (d) { d.fasit = true; }); }
 function riktig(i) { var s = spm(data.akt).sum; forrige = kopi(data); endre(function (d) { d.lag[i].p += s; d.vant = i; d.fasit = true; }); }
 function feil(i) { var s = spm(data.akt).sum; forrige = kopi(data); endre(function (d) { d.lag[i].p -= s; }); }
 function angre() { if (!forrige) return; var f = forrige; forrige = null; endre(function (d) { d.lag = f.lag; d.vant = f.vant; d.fasit = f.fasit; }); }
-function tilbake() { endre(function (d) { if (d.brukt.indexOf(d.akt) < 0) d.brukt.push(d.akt); d.akt = -1; }); }
-function lukk() { endre(function (d) { d.akt = -1; }); }
+function tilbake() { endre(function (d) { if (d.vant >= 0 && d.brukt.indexOf(d.akt) < 0) d.brukt.push(d.akt); d.akt = -1; }); }
+function fjern() { endre(function (d) { if (d.brukt.indexOf(d.akt) < 0) d.brukt.push(d.akt); d.akt = -1; }); }
 function navn(i, t) { endre(function (d) { d.lag[i].n = t; }); }
 function poeng(i, n) { if (document.activeElement) document.activeElement.blur(); endre(function (d) { d.lag[i].p += n; }); }
 function nyttLag() { endre(function (d) { d.lag.push({ n: '', p: 0 }); }); }
