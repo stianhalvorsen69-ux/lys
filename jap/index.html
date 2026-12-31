@@ -122,6 +122,42 @@ var KAT = [
     ['Hva kalles det når man tenner på føtter?', 'Fotfetisj', 'Det er en type fetisj', 'Kroppsdelen er første del av ordet'],
     ['På hvilken nettside selger folk frekke bilder på abonnement?', 'OnlyFans', 'Navnet er to engelske ord', 'Siste ord er det samme som «tilhengere»'],
     ['Hvilket punkt er oppkalt etter legen Gräfenberg?', 'G-punktet', 'Mange menn leter fortsatt', 'Det er én bokstav. Se på navnet til legen']
+  ] },
+  // ----- Brett 2 -----
+  { navn: 'Cyber Security', s: [
+    ['Hva kalles phishing på SMS?', 'Smishing', 'Ordet er en blanding av to ord', 'Bytt ut «ph» i phishing'],
+    ['Hvilken port bruker HTTPS som standard?', '443', 'Det er tre sifre', 'Den starter på 44'],
+    ['Hvilket løsepengevirus rammet britiske sykehus i 2017?', 'WannaCry', 'Navnet er på engelsk', 'Det handler om å gråte'],
+    ['Hvilken dataorm ødela sentrifuger i Irans atomprogram?', 'Stuxnet', 'Den ble oppdaget i 2010', 'Navnet slutter på «…net»'],
+    ['Hva heter sårbarheten som ble funnet i Log4j i 2021?', 'Log4Shell', 'Den starter likt som Log4j', 'Den slutter på et engelsk ord for skall']
+  ] },
+  { navn: 'Counter-Strike', s: [
+    ['Hvilket kart har området «Banana»?', 'Inferno', 'Kartet har italiensk stil', 'Navnet betyr helvete'],
+    ['Hvor mange sekunder tar det å desarmere bomben uten kit?', '10', 'Med kit tar det 5', 'Det er dobbelt så lenge som med kit'],
+    ['Hvor mange sekunder går det før bomben smeller i CS2?', '40', 'Det er under ett minutt', 'Det er mellom 35 og 45'],
+    ['Hva koster en AWP?', '4750 dollar', 'Den koster mer enn 4000', 'Den koster mellom 4500 og 5000'],
+    ['Hvilket lag vant den første CS:GO-majoren i 2013?', 'Fnatic', 'Laget er svensk', 'Fargene er oransje og svart']
+  ] },
+  { navn: 'Amerikansk fotball', s: [
+    ['Hvor mange poeng gir en touchdown, uten ekstrapoeng?', '6', 'Det er mer enn et field goal', 'Det er dobbelt så mye som et field goal'],
+    ['Hvor mange spillere har hvert lag på banen?', '11', 'Det er mer enn 10', 'Det er likt som i vanlig fotball'],
+    ['Hva heter trofeet Super Bowl-vinneren får?', 'Vince Lombardi Trophy', 'Det er oppkalt etter en trener', 'Han trente Green Bay Packers'],
+    ['Hvor mange Super Bowl vant Tom Brady?', '7', 'Det er mer enn 5', 'Seks med Patriots, resten med Tampa Bay'],
+    ['Hvilket lag gikk ubeseiret gjennom hele sesongen og vant Super Bowl?', 'Miami Dolphins', 'Laget er fra Florida', 'Det er oppkalt etter et sjødyr']
+  ] },
+  { navn: 'Formel 1', s: [
+    ['Hvor mange poeng får vinneren av et vanlig løp?', '25', 'Nummer to får 18', 'Det er mellom 20 og 30'],
+    ['Hvilken farge har det mykeste tørrværsdekket i et løp?', 'Rød', 'Den er ikke gul eller hvit', 'Samme farge som Ferrari'],
+    ['Hva heter Formel 1-banen i Belgia?', 'Spa-Francorchamps', 'Den er kjent for svingen Eau Rouge', 'Den starter med et sted du får massasje'],
+    ['Hvem ble verdensmester i 2016?', 'Nico Rosberg', 'Han kjørte for Mercedes', 'Han la opp rett etterpå'],
+    ['Hvem er den eneste som er blitt verdensmester etter sin død?', 'Jochen Rindt', 'Det var i 1970', 'Han kjørte for Østerrike']
+  ] },
+  { navn: 'Mat', s: [
+    ['Hva lages tofu av?', 'Soyabønner', 'Det er en plante', 'Det lages også saus av den'],
+    ['Hva er verdens dyreste krydder?', 'Safran', 'Det gir gul farge', 'Det kommer fra en krokus'],
+    ['Hva heter skalaen som måler hvor sterk chili er?', 'Scoville', 'Den er oppkalt etter en amerikaner', 'Den starter på «Sco…»'],
+    ['Hvilken fisk kan drepe deg hvis kokken gjør feil?', 'Fugu (kulefisk)', 'Den spises i Japan', 'Den blåser seg opp'],
+    ['Hvilken kroppsdel er brissel?', 'Thymuskjertelen', 'Det er en kjertel', 'Den sitter i brystet på kalven']
   ] }
 ];
 // =============================================================================
@@ -129,7 +165,7 @@ var ROM = 'jap-stian-9e41c07ab2d85f36';
 var SERVERE = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
 var FARGE = ['#ff4fa3', '#35b6ff', '#1fe04b', '#ff7a2b', '#ffd21f', '#a45cff'];
 var erMobil = location.hash === '#mobil';
-var data = { v: 0, lag: [{ n: '', p: 0 }, { n: '', p: 0 }], brukt: [], akt: -1, hint: 0, fasit: false, vant: -1 };
+var data = { v: 0, lag: [{ n: '', p: 0 }, { n: '', p: 0 }], brukt: [], akt: -1, hint: 0, fasit: false, vant: -1, brett: 0 };
 var klar = false, klienter = [], forrige = null, visteP = [], sisteHtml = '';
 
 function el(id) { return document.getElementById(id); }
@@ -137,6 +173,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 function lagnavn(i) { return data.lag[i].n || 'Lag ' + (i + 1); }
 function kopi(o) { return JSON.parse(JSON.stringify(o)); }
 function spm(nr) { var k = Math.floor(nr / 5), r = nr % 5, s = KAT[k].s[r]; return { kat: KAT[k].navn, sum: (r + 1) * 100, q: s[0], a: s[1], h: [s[2], s[3]] }; }
+function start() { return data.brett === 1 ? 5 : 0; }      // første kategori på brettet
 function erBrukt(nr) { return data.brukt.indexOf(nr) >= 0; }
 
 // ---------- TV ----------
@@ -150,7 +187,7 @@ function tegnTv() {
   }
   el('lagrad').innerHTML = h;
   h = '';
-  for (k = 0; k < 5; k++) {
+  for (k = start(); k < start() + 5; k++) {
     h += '<div class="kol"><div class="kat">' + KAT[k].navn + '</div>';
     for (r = 0; r < 5; r++) { nr = k * 5 + r; h += '<div class="rute' + (erBrukt(nr) ? ' brukt' : '') + '">' + (r + 1) * 100 + '</div>'; }
     h += '</div>';
@@ -190,8 +227,10 @@ function tegnMobil() {
     h += '<button class="stor til" onclick="tilbake()"' + av + '>Tilbake til brettet</button>';
     h += '<button class="stor" onclick="fjern()"' + av + '>Ingen klarte det: fjern fra brettet</button>';
   } else {
-    h += '<div class="mb">';
-    for (k = 0; k < 5; k++) {
+    h += '<div class="to2" style="margin-bottom:8px">';
+    for (k = 0; k < 2; k++) h += '<button onclick="brett(' + k + ')"' + ((data.brett === 1 ? 1 : 0) === k ? ' style="background:#fff;color:#160a36"' : '') + av + '>Brett ' + (k + 1) + '</button>';
+    h += '</div><div class="mb">';
+    for (k = start(); k < start() + 5; k++) {
       h += '<div><div class="mk">' + KAT[k].navn + '</div>';
       for (r = 0; r < 5; r++) { nr = k * 5 + r; h += '<button class="mr' + (erBrukt(nr) ? ' brukt' : '') + '" onclick="aapne(' + nr + ')"' + av + '>' + (r + 1) * 100 + '</button>'; }
       h += '</div>';
@@ -210,6 +249,7 @@ function tegn() { if (erMobil) tegnMobil(); else tegnTv(); }
 function endre(f) { var d = kopi(data); f(d); d.v = Math.max(Date.now(), data.v + 1); data = d; husk(); tegn(); send(); }
 function husk() { try { if (erMobil) localStorage.setItem(ROM, JSON.stringify(data)); } catch (e) {} }
 function aapne(nr) { if (document.activeElement) document.activeElement.blur(); forrige = null; endre(function (d) { d.akt = nr; d.hint = 0; d.fasit = false; d.vant = -1; }); window.scrollTo(0, 0); }
+function brett(n) { if (document.activeElement) document.activeElement.blur(); endre(function (d) { d.brett = n; }); }
 function hint(n) { endre(function (d) { d.hint = Math.max(d.hint, n); }); }
 function fasit() { endre(function (d) { d.fasit = true; }); }
 function riktig(i) { var s = spm(data.akt).sum; forrige = kopi(data); endre(function (d) { d.lag[i].p += s; d.vant = i; d.fasit = true; }); }
@@ -221,7 +261,7 @@ function navn(i, t) { endre(function (d) { d.lag[i].n = t; }); }
 function poeng(i, n) { if (document.activeElement) document.activeElement.blur(); endre(function (d) { d.lag[i].p += n; }); }
 function nyttLag() { endre(function (d) { d.lag.push({ n: '', p: 0 }); }); }
 function fjernLag() { if (confirm('Fjerne ' + lagnavn(data.lag.length - 1) + '?')) endre(function (d) { d.lag.pop(); }); }
-function nytt() { if (confirm('Starte på nytt? Poeng og brett nullstilles. Lagnavnene blir stående.')) endre(function (d) { d.brukt = []; d.akt = -1; d.lag.forEach(function (l) { l.p = 0; }); }); }
+function nytt() { if (confirm('Starte på nytt? Poeng og begge brettene nullstilles. Lagnavnene blir stående.')) endre(function (d) { d.brukt = []; d.akt = -1; d.lag.forEach(function (l) { l.p = 0; }); }); }
 
 // ---------- Fullskjerm (bare på TV-en) ----------
 function iFull() { return document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || document.mozFullScreenElement || document.msFullscreenElement; }
