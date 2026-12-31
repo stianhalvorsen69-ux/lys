@@ -189,8 +189,8 @@ var KAT = [
     ['Hvilken stilling er oppkalt etter folk som sprer kristendom?', 'Misjonær / Missionary', 'Den regnes som den mest vanlige', 'Man ligger ansikt til ansikt'],
     ['Hvilken kroppsdel finnes bare for nytelse?', 'Klitoris / Clitoris', 'Bare kvinner har den', 'Mange menn sliter med å finne den'],
     ['Hva kalles det å stoppe rett før orgasmen, med vilje?', 'Edging', 'Ordet er engelsk', 'Det kommer av ordet for «kant»'],
-    ['Hva kalles mat eller stoffer som skal øke lysten?', 'Afrodisiakum / Aphrodisiac', 'Østers er et kjent eksempel', 'Oppkalt etter en gresk gudinne'],
-    ['Hva står S og M for i BDSM?', 'Sadisme og masochisme / Sadism and masochism', 'Den ene gir smerte, den andre får', 'Begge slutter på «…isme»']
+    ['Hvilken gammel indisk bok er kjent for sexstillinger?', 'Kamasutra', 'Navnet har fire stavelser', 'Den starter på «Kama…»'],
+    ['Hva kalles en som blir tent av å vise seg naken for andre?', 'Ekshibisjonist / Exhibitionist', 'Det er det motsatte av en kikker', 'Ordet starter på «Eks…»']
   ] },
   { navn: 'Håndverker', s: [
     ['Hvilket verktøy viser om noe er helt rett?', 'Vater / Spirit level', 'Det har væske i seg', 'Du ser på en liten luftboble'],
@@ -335,6 +335,30 @@ function fullskjerm() {
 ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(function (n) { document.addEventListener(n, visFull); });
 visFull();
 window.addEventListener('hashchange', function () { location.reload(); });
+
+// ---------- Henter nye spørsmål av seg selv, uten å gå ut av fullskjerm ----------
+var nyttBrett = null;
+function lesBrett(t) {
+  var k = /var KAT = (\[[\s\S]*?\n\]);/.exec(t), b = /var BRETT = (\d+);/.exec(t);
+  return k && b ? { kode: k[1].replace(/\r/g, ''), nr: +b[1] } : null;
+}
+var visBrett = null;
+function sjekkNytt() {
+  if (nyttBrett && data.akt < 0) {
+    try { KAT = new Function('return ' + nyttBrett.kode)(); BRETT = nyttBrett.nr; visBrett = nyttBrett.kode + BRETT; } catch (e) {}
+    nyttBrett = null; tegn();
+  }
+  var x = new XMLHttpRequest();
+  x.open('GET', location.pathname + '?t=' + Date.now());
+  x.onload = function () {
+    var n = x.status === 200 && lesBrett(x.responseText);
+    if (!n) return;
+    if (visBrett === null) { visBrett = lesBrett(document.documentElement.innerHTML); visBrett = visBrett ? visBrett.kode + visBrett.nr : ''; }
+    if (n.kode + n.nr !== visBrett) nyttBrett = n;
+  };
+  x.send();
+}
+setInterval(sjekkNytt, 15000);
 
 // ---------- Kobling mellom telefon og TV ----------
 function send() { klienter.forEach(function (k) { if (k.connected) k.publish(ROM, JSON.stringify(data), { retain: true, qos: 1 }); }); }
