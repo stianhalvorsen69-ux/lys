@@ -30,6 +30,9 @@ body { background: #12082e; color: #fff; font-family: Arial, sans-serif; text-al
 #kort.vis { display: flex; animation: inn .5s cubic-bezier(.2,1.3,.4,1); }
 #kinfo { font-size: 2.8vh; color: #ffc914; margin-bottom: 2.5vh; }
 #kspm { line-height: 1.3; }
+#ktid { position: absolute; right: 1.5vh; top: 1.5vh; width: 13vh; height: 10vh; line-height: 10vh; font-size: 6vh; background: #35187c; color: #ffd21f; }
+#ktid.snart { background: #ff2d2d; color: #fff; animation: pop .9s ease-out infinite; }
+#ktid.ute { width: auto; padding: 0 2vh; font-size: 3.2vh; background: #ff2d2d; color: #fff; }
 .hint { font-family: Arial, sans-serif; font-weight: bold; font-size: 3.6vh; margin-top: 2.2vh; padding: 1.1vh 2.5vh; background: #35b6ff; color: #0b0620; animation: inn .4s ease-out; }
 .hint.to { background: #ff7a2b; }
 #ksvar { font-size: 6vh; line-height: 1.2; color: #160a36; background: #1fe04b; margin-top: 3vh; padding: 1.2vh 4vh; animation: inn .4s ease-out; }
@@ -65,6 +68,7 @@ h2 { font-size: 16px; text-align: left; margin: 18px 0 8px; }
 .to2 { display: flex; } .to2 button { flex: 1; height: 50px; margin-right: 8px; } .to2 button:last-child { margin-right: 0; }
 .spm { background: #24125a; padding: 14px; text-align: left; font-size: 20px; font-weight: bold; line-height: 1.35; }
 .spm small { display: block; color: #ffc914; font-size: 14px; margin-bottom: 6px; }
+#mobil .tid { background: #fff; color: #160a36; } #mobil .tid.ute { background: #ff2d2d; color: #fff; }
 .spm em { display: block; font-style: normal; color: #1fe04b; margin-top: 10px; }
 #mobil .stor { width: 100%; min-height: 54px; margin-top: 8px; padding: 8px 12px; }
 #mobil .h1 { background: #35b6ff; color: #0b0620; } #mobil .h2 { background: #ff7a2b; color: #0b0620; }
@@ -78,7 +82,7 @@ h2 { font-size: 16px; text-align: left; margin: 18px 0 8px; }
   <div id="tittel">NYTTÅRSAFTENS JEOPARDY</div>
   <div id="lagrad"></div>
   <div id="brett"></div>
-  <div id="kort"><div id="kinfo"></div><div id="kspm"></div><div id="kh1" class="hint"></div><div id="kh2" class="hint to"></div><div id="ksvar"></div><div id="kvant"></div></div>
+  <div id="kort"><div id="ktid"></div><div id="kinfo"></div><div id="kspm"></div><div id="kh1" class="hint"></div><div id="kh2" class="hint to"></div><div id="ksvar"></div><div id="kvant"></div></div>
 </div>
 <div id="mobil"></div>
 <a id="til" class="tvknapp" href="../">Dummeste</a>
@@ -158,6 +162,42 @@ var KAT = [
     ['Hva heter skalaen som måler hvor sterk chili er?', 'Scoville', 'Den er oppkalt etter en amerikaner', 'Den starter på «Sco…»'],
     ['Hvilken fisk kan drepe deg hvis kokken gjør feil?', 'Fugu (kulefisk)', 'Den spises i Japan', 'Den blåser seg opp'],
     ['Hvilken kroppsdel er brissel?', 'Thymuskjertelen', 'Det er en kjertel', 'Den sitter i brystet på kalven']
+  ] },
+  // ----- Brett 3 -----
+  { navn: 'Fotball', s: [
+    ['Hvilken farge har kortet når du blir utvist?', 'Rødt', 'Det er ikke gult', 'Samme farge som en brannbil'],
+    ['Hvilket land vant Messi VM med?', 'Argentina', 'Landet ligger i Sør-Amerika', 'Drakta har lyseblå og hvite striper'],
+    ['Hvilket lag spiller hjemmekampene på Anfield?', 'Liverpool', 'De spiller i rødt', 'Byen er kjent for The Beatles'],
+    ['Hvor mange minutter varer ekstraomgangene til sammen?', '30', 'Det er to omganger', 'Hver omgang er et kvarter'],
+    ['Hvem scoret med «Guds hånd» (Hand of God) i VM 1986?', 'Diego Maradona', 'Han var fra Argentina', 'Han spilte også for Napoli']
+  ] },
+  { navn: 'Harry Potter', s: [
+    ['Hva heter ugla til Harry?', 'Hedvig / Hedwig', 'Hun er hvit', 'Det er også et norsk jentenavn'],
+    ['Hva heter husnissen (house-elf) Harry setter fri?', 'Noldus / Dobby', 'Han jobbet for familien Malfang / Malfoy', 'Han ble fri på grunn av en sokk'],
+    ['Hvor mange spillere har et rumpeldunklag (Quidditch)?', '7', 'Det er færre enn i fotball', 'Det er like mange som i håndball'],
+    ['Hva gjør trylleformelen «Expelliarmus»?', 'Avvæpner / Disarms', 'Harry bruker den ofte i dueller', 'Motstanderen mister noe'],
+    ['Hvilket tre er tryllestaven (wand) til Harry laget av?', 'Kristtorn / Holly', 'Det har røde bær', 'Det brukes som julepynt']
+  ] },
+  { navn: 'Rocket League', s: [
+    ['Hvor mange spillere er det på hvert lag i Standard?', '3', 'Det er flere enn i Doubles', 'Det er seks biler på banen totalt'],
+    ['Hvor mange minutter varer en vanlig kamp?', '5', 'Det er under ti minutter', 'Like mange som fingrene på en hånd'],
+    ['Hva heter den mest kjente bilen, som du har fra starten?', 'Octane', 'Navnet handler om drivstoff', 'Den starter på «Oct…»'],
+    ['Hva heter den høyeste ranken?', 'Supersonic Legend', 'Den er over Grand Champion', 'Første ord betyr raskere enn lyden'],
+    ['Hvilket studio lagde spillet?', 'Psyonix', 'Epic Games kjøpte dem i 2019', 'Navnet starter på «Psy…»']
+  ] },
+  { navn: 'Sex', s: [
+    ['Hvilken stilling er oppkalt etter folk som sprer kristendom?', 'Misjonær / Missionary', 'Den regnes som den mest vanlige', 'Man ligger ansikt til ansikt'],
+    ['Hvilken kroppsdel finnes bare for nytelse?', 'Klitoris / Clitoris', 'Bare kvinner har den', 'Mange menn sliter med å finne den'],
+    ['Hva kalles det å stoppe rett før orgasmen, med vilje?', 'Edging', 'Ordet er engelsk', 'Det kommer av ordet for «kant»'],
+    ['Hva kalles mat eller stoffer som skal øke lysten?', 'Afrodisiakum / Aphrodisiac', 'Østers er et kjent eksempel', 'Oppkalt etter en gresk gudinne'],
+    ['Hva står S og M for i BDSM?', 'Sadisme og masochisme / Sadism and masochism', 'Den ene gir smerte, den andre får', 'Begge slutter på «…isme»']
+  ] },
+  { navn: 'Håndverker', s: [
+    ['Hvilket verktøy viser om noe er helt rett?', 'Vater / Spirit level', 'Det har væske i seg', 'Du ser på en liten luftboble'],
+    ['Hva kalles massen mellom flisene på badet?', 'Fug / Grout', 'Ordet har tre bokstaver på norsk', 'Det starter på F'],
+    ['Hva er vanlig avstand mellom stenderne (studs) i en vegg?', '60 cm', 'Det er mer enn en halv meter', 'Halvparten av bredden på en vanlig gipsplate'],
+    ['Hvor mange millimeter er en ferdig høvlet «to-tom-fire» (2x4)?', '48 × 98', 'Litt mindre enn 50 × 100', 'Begge tallene slutter på 8'],
+    ['Hva kalles det når to lister kappes i 45 grader og møtes i et hjørne?', 'Gjæring / Miter', 'Det samme ordet brukes om øl', 'Det finnes en egen sag for det']
   ] }
 ];
 // =============================================================================
@@ -165,7 +205,7 @@ var ROM = 'jap-stian-9e41c07ab2d85f36';
 var SERVERE = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
 var FARGE = ['#ff4fa3', '#35b6ff', '#1fe04b', '#ff7a2b', '#ffd21f', '#a45cff'];
 var erMobil = location.hash === '#mobil';
-var data = { v: 0, lag: [{ n: '', p: 0 }, { n: '', p: 0 }], brukt: [], akt: -1, hint: 0, fasit: false, vant: -1 };
+var data = { v: 0, lag: [{ n: '', p: 0 }, { n: '', p: 0 }], brukt: [], akt: -1, hint: 0, fasit: false, vant: -1, tid: 0 };
 var klar = false, klienter = [], forrige = null, visteP = [], sisteHtml = '';
 
 function el(id) { return document.getElementById(id); }
@@ -173,7 +213,8 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 function lagnavn(i) { return data.lag[i].n || 'Lag ' + (i + 1); }
 function kopi(o) { return JSON.parse(JSON.stringify(o)); }
 function spm(nr) { var k = Math.floor(nr / 5), r = nr % 5, s = KAT[k].s[r]; return { kat: KAT[k].navn, sum: (r + 1) * 100, q: s[0], a: s[1], h: [s[2], s[3]] }; }
-var BRETT = 2;                            // hvilket brett som vises: 1 eller 2
+var BRETT = 3;                            // hvilket brett som vises: 1, 2 eller 3
+var SEKUNDER = 30;                        // tid per spørsmål
 function start() { return (BRETT - 1) * 5; }
 function erBrukt(nr) { return data.brukt.indexOf(nr) >= 0; }
 
@@ -219,6 +260,7 @@ function tegnMobil() {
   if (data.akt >= 0) {
     var s = spm(data.akt);
     h += '<div class="spm"><small>' + s.kat + ' · ' + s.sum + ' poeng</small>' + esc(s.q) + '<em>Svar: ' + esc(s.a) + '</em></div>';
+    h += '<button class="stor tid" id="mtid" onclick="nyTid()"' + (klar && !data.fasit ? '' : ' disabled') + '></button>';
     h += '<button class="stor h1' + (data.hint > 0 ? ' vist' : '') + '" onclick="hint(1)"' + av + '>' + (data.hint > 0 ? '✓ ' : 'Vis hint 1: ') + esc(s.h[0]) + '</button>';
     h += '<button class="stor h2' + (data.hint > 1 ? ' vist' : '') + '" onclick="hint(2)"' + (klar && data.hint > 0 ? '' : ' disabled') + '>' + (data.hint > 1 ? '✓ ' : 'Vis hint 2: ') + esc(s.h[1]) + '</button>';
     h += '<h2>Hvem svarte?</h2>';
@@ -242,12 +284,31 @@ function tegnMobil() {
   if (h === sisteHtml) return;             // ikke bygg på nytt midt i et trykk
   sisteHtml = h; el('mobil').innerHTML = h;
 }
-function tegn() { if (erMobil) tegnMobil(); else tegnTv(); }
+function tegn() { if (erMobil) tegnMobil(); else tegnTv(); klokke(); }
+
+// ---------- Timer: hver skjerm teller selv fra den får beskjed ----------
+var tidVist = 0, tidSlutt = 0, tidRest = 0;
+function klokke() {
+  if (data.akt < 0) { tidVist = 0; return; }
+  if (data.tid && data.tid !== tidVist) { tidVist = data.tid; tidSlutt = Date.now() + SEKUNDER * 1000; tidRest = SEKUNDER; }
+  var stopp = data.fasit || data.vant >= 0;
+  if (!stopp) tidRest = Math.max(0, Math.ceil((tidSlutt - Date.now()) / 1000));
+  if (erMobil) {
+    var m = el('mtid');
+    if (m) { m.textContent = (stopp ? 'Tiden er stoppet' : tidRest ? tidRest + ' sek igjen' : 'Tiden er ute!') + (stopp ? '' : ' · trykk for 30 nye'); m.className = 'stor tid' + (!stopp && !tidRest ? ' ute' : ''); }
+  } else {
+    sett('ktid', stopp ? '' : tidRest ? String(tidRest) : 'TIDEN ER UTE');
+    var kl = tidRest ? (tidRest <= 5 ? 'snart' : '') : 'ute';
+    if (el('ktid').className !== kl) el('ktid').className = kl;
+  }
+}
+setInterval(klokke, 200);
 
 // ---------- Handlinger fra telefonen ----------
 function endre(f) { var d = kopi(data); f(d); d.v = Math.max(Date.now(), data.v + 1); data = d; husk(); tegn(); send(); }
 function husk() { try { if (erMobil) localStorage.setItem(ROM, JSON.stringify(data)); } catch (e) {} }
-function aapne(nr) { if (document.activeElement) document.activeElement.blur(); forrige = null; endre(function (d) { d.akt = nr; d.hint = 0; d.fasit = false; d.vant = -1; }); window.scrollTo(0, 0); }
+function aapne(nr) { if (document.activeElement) document.activeElement.blur(); forrige = null; endre(function (d) { d.akt = nr; d.hint = 0; d.fasit = false; d.vant = -1; d.tid = Date.now(); }); window.scrollTo(0, 0); }
+function nyTid() { endre(function (d) { d.tid = Date.now(); }); }
 function hint(n) { endre(function (d) { d.hint = Math.max(d.hint, n); }); }
 function fasit() { endre(function (d) { d.fasit = true; }); }
 function riktig(i) { var s = spm(data.akt).sum; forrige = kopi(data); endre(function (d) { d.lag[i].p += s; d.vant = i; d.fasit = true; }); }
