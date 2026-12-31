@@ -126,11 +126,11 @@ var KAT = [
 ];
 // =============================================================================
 var ROM = 'jap-stian-9e41c07ab2d85f36';
-var SERVERE = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+var SERVERE = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
 var FARGE = ['#ff4fa3', '#35b6ff', '#1fe04b', '#ff7a2b', '#ffd21f', '#a45cff'];
 var erMobil = location.hash === '#mobil';
 var data = { v: 0, lag: [{ n: '', p: 0 }, { n: '', p: 0 }], brukt: [], akt: -1, hint: 0, fasit: false, vant: -1 };
-var klar = false, klienter = [], forrige = null, visteP = [], sisteKort = -1;
+var klar = false, klienter = [], forrige = null, visteP = [], sisteHtml = '';
 
 function el(id) { return document.getElementById(id); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -197,16 +197,18 @@ function tegnMobil() {
       h += '</div>';
     }
     h += '</div><h2>Lag og poeng</h2>';
-    for (i = 0; i < data.lag.length; i++) h += '<div class="ml" style="border-color:' + FARGE[i] + '"><input maxlength="16" autocomplete="off" placeholder="Lag ' + (i + 1) + '" value="' + esc(data.lag[i].n) + '" oninput="navn(' + i + ',this.value)" onblur="setTimeout(tegn,150)"' + av + '><b id="p' + i + '">' + data.lag[i].p + '</b><button onclick="poeng(' + i + ',-100)"' + av + '>−</button><button onclick="poeng(' + i + ',100)"' + av + '>+</button></div>';
+    for (i = 0; i < data.lag.length; i++) h += '<div class="ml" style="border-color:' + FARGE[i] + '"><input maxlength="16" autocomplete="off" placeholder="Lag ' + (i + 1) + '" value="' + esc(data.lag[i].n) + '" oninput="navn(' + i + ',this.value)" onblur="setTimeout(tegn,150)"><b id="p' + i + '">' + data.lag[i].p + '</b><button onclick="poeng(' + i + ',-100)"' + av + '>−</button><button onclick="poeng(' + i + ',100)"' + av + '>+</button></div>';
     h += '<div class="to2"><button onclick="nyttLag()"' + (klar && data.lag.length < 6 ? '' : ' disabled') + '>+ Lag</button><button onclick="fjernLag()"' + (klar && data.lag.length > 2 ? '' : ' disabled') + '>Fjern siste lag</button></div>';
     h += '<button class="stor til" style="margin-top:24px" onclick="nytt()"' + av + '>Nytt spill</button>';
   }
-  el('mobil').innerHTML = h;
+  if (h === sisteHtml) return;             // ikke bygg på nytt midt i et trykk
+  sisteHtml = h; el('mobil').innerHTML = h;
 }
 function tegn() { if (erMobil) tegnMobil(); else tegnTv(); }
 
 // ---------- Handlinger fra telefonen ----------
-function endre(f) { var d = kopi(data); f(d); d.v = Math.max(Date.now(), data.v + 1); data = d; tegn(); send(); }
+function endre(f) { var d = kopi(data); f(d); d.v = Math.max(Date.now(), data.v + 1); data = d; husk(); tegn(); send(); }
+function husk() { try { if (erMobil) localStorage.setItem(ROM, JSON.stringify(data)); } catch (e) {} }
 function aapne(nr) { if (document.activeElement) document.activeElement.blur(); forrige = null; endre(function (d) { d.akt = nr; d.hint = 0; d.fasit = false; d.vant = -1; }); window.scrollTo(0, 0); }
 function hint(n) { endre(function (d) { d.hint = Math.max(d.hint, n); }); }
 function fasit() { endre(function (d) { d.fasit = true; }); }
@@ -239,10 +241,12 @@ window.addEventListener('hashchange', function () { location.reload(); });
 function send() { klienter.forEach(function (k) { if (k.connected) k.publish(ROM, JSON.stringify(data), { retain: true, qos: 1 }); }); }
 function visStatus() {
   var ok = klienter.some(function (k) { return k.connected; });
-  el('status').innerHTML = ok ? '' : 'Kobler til...';
-  if (!ok && klar) { klar = false; tegn(); }
+  el('status').innerHTML = ok ? '' : (erMobil ? 'Ikke koblet til TV-en ennå...' : 'Kobler til...');
 }
-if (erMobil) { el('tv').style.display = 'none'; el('mobil').style.display = 'block'; }
+if (erMobil) { el('tv').style.display = 'none'; el('mobil').style.display = 'block';
+  try { var g = JSON.parse(localStorage.getItem(ROM)); if (g && g.lag && g.brukt) data = g; } catch (e) {}
+  setTimeout(function () { klar = true; tegn(); }, 2500);     // telefonen virker også uten kobling
+}
 tegn();
 SERVERE.forEach(function (url) {
   var k = mqtt.connect(url, { reconnectPeriod: 2000, connectTimeout: 8000 });
@@ -258,7 +262,7 @@ SERVERE.forEach(function (url) {
     var ny;
     try { ny = JSON.parse(m.toString()); } catch (e) { return; }
     if (!ny || !ny.lag || !ny.brukt) return;
-    if (ny.v > data.v) { data = ny; tegn(); }
+    if (ny.v > data.v) { data = ny; husk(); tegn(); }
     else if (ny.v < data.v && erMobil) send();
   });
 });
