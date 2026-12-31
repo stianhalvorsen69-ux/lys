@@ -198,6 +198,42 @@ var KAT = [
     ['Hva er vanlig avstand mellom stenderne (studs) i en vegg?', '60 cm', 'Det er mer enn en halv meter', 'Halvparten av bredden på en vanlig gipsplate'],
     ['Hvor mange millimeter er en ferdig høvlet «to-tom-fire» (2x4)?', '48 × 98', 'Litt mindre enn 50 × 100', 'Begge tallene slutter på 8'],
     ['Hva kalles det når to lister kappes i 45 grader og møtes i et hjørne?', 'Gjæring / Miter', 'Det samme ordet brukes om øl', 'Det finnes en egen sag for det']
+  ] },
+  // ----- Brett 4 -----
+  { navn: 'Sex', s: [
+    ['Hva kalles det når en mann steriliserer seg?', 'Vasektomi / Vasectomy', 'Han kan ikke få barn etterpå', 'Ordet starter på «Vas…»'],
+    ['Hvilken kjertel kalles G-punktet til menn?', 'Prostata / Prostate', 'Legen sjekker den med en finger', 'Ordet starter på «Pro…»'],
+    ['Hva kalles tegnet porno fra Japan?', 'Hentai', 'Det er et japansk ord', 'Ordet starter på «Hen…»'],
+    ['Hva er det ordentlige ordet for å slikke en dame?', 'Cunnilingus', 'Ordet er latin', 'Det slutter på «…lingus»'],
+    ['Hva kalles den japanske kunsten å binde partneren med tau?', 'Shibari (eller kinbaku)', 'Det er et japansk ord på tre stavelser', 'Ordet starter på «Shi…»']
+  ] },
+  { navn: 'Hovedstader', s: [
+    ['Hva er hovedstaden i Sør-Korea (South Korea)?', 'Seoul', 'Byen arrangerte OL i 1988', 'Høres ut som musikksjangeren soul'],
+    ['Hva er hovedstaden i Canada?', 'Ottawa', 'Det er ikke Toronto', 'Den starter på O'],
+    ['Hva er hovedstaden i Tyrkia (Turkey)?', 'Ankara', 'Det er ikke Istanbul', 'Den starter og slutter på A'],
+    ['Hva er hovedstaden i Kenya?', 'Nairobi', 'En i «La Casa de Papel» har samme navn', 'Den starter på «Nai…»'],
+    ['Hva er hovedstaden i Mongolia?', 'Ulan Bator / Ulaanbaatar', 'Navnet består av to ord på norsk', 'Første ord er «Ulan»']
+  ] },
+  { navn: 'Kjønns\u00ADsykdommer', s: [
+    ['Hvilken kjønnssykdom er vanligst blant unge i Norge?', 'Klamydia / Chlamydia', 'Mange merker ingenting', 'Den starter på «Kla…»'],
+    ['Hvilken kjønnssykdom gir blemmer og blir i kroppen for alltid?', 'Herpes', 'Du kan også få den på munnen', 'Den starter på H'],
+    ['Hvilken kjønnssykdom kalles «dryppert»?', 'Gonoré / Gonorrhea', 'Den behandles med antibiotika', 'Den starter på G'],
+    ['Hvilket virus gir kjønnsvorter?', 'HPV', 'Det finnes en vaksine mot det', 'Det er tre bokstaver, og første er H'],
+    ['Hvilken kjønnssykdom hadde gangsteren Al Capone?', 'Syfilis / Syphilis', 'Den kan skade hjernen uten behandling', 'Den starter på S']
+  ] },
+  { navn: 'Pornostjerner', s: [
+    ['Hvilken skallet mann er en meme fordi han har hatt «alle yrker»?', 'Johnny Sins', 'Fornavnet er Johnny', 'Etternavnet betyr «synder» på engelsk'],
+    ['Hvilken pornostjerne er kjent fra rettssaken mot Donald Trump?', 'Stormy Daniels', 'Fornavnet handler om dårlig vær', 'Etternavnet er nesten et guttenavn'],
+    ['Hvilket land er Mia Khalifa født i?', 'Libanon / Lebanon', 'Det ligger i Midtøsten', 'Hovedstaden er Beirut'],
+    ['Hvilken italiener kalles «The Italian Stallion»?', 'Rocco Siffredi', 'Netflix lagde serien «Supersex» om ham', 'Fornavnet starter på R'],
+    ['Hvem spilte hovedrollen i filmen «The Girlfriend Experience» (2009)?', 'Sasha Grey', 'Fornavnet er russisk', 'Etternavnet er en farge på engelsk']
+  ] },
+  { navn: 'Sport', s: [
+    ['Hvor mange spillere har et basketlag på banen?', '5', 'Færre enn i håndball', 'Like mange som fingrene på en hånd'],
+    ['Hvor mange kilometer er en maraton? Nærmeste hele tall holder.', '42 (42,195)', 'Det er mer enn 40', 'Det er dobbelt så langt som 21'],
+    ['Hva kalles det i golf å bruke ett slag mindre enn par?', 'Birdie', 'Ordet er engelsk', 'Det handler om et dyr som flyr'],
+    ['Hva er høyeste poengsum i en serie bowling?', '300', 'Det krever strike hver gang', 'Det er et rundt tall mellom 200 og 400'],
+    ['Hvem har vunnet flest OL-gull gjennom tidene?', 'Michael Phelps', 'Han er fra USA', 'Han er svømmer']
   ] }
 ];
 // =============================================================================
@@ -213,7 +249,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 function lagnavn(i) { return data.lag[i].n || 'Lag ' + (i + 1); }
 function kopi(o) { return JSON.parse(JSON.stringify(o)); }
 function spm(nr) { var k = Math.floor(nr / 5), r = nr % 5, s = KAT[k].s[r]; return { kat: KAT[k].navn, sum: (r + 1) * 100, q: s[0], a: s[1], h: [s[2], s[3]] }; }
-var BRETT = 3;                            // hvilket brett som vises: 1, 2 eller 3
+var BRETT = 4;                            // hvilket brett som vises: 1 til 4
 var SEKUNDER = 30;                        // tid per spørsmål
 function start() { return (BRETT - 1) * 5; }
 function erBrukt(nr) { return data.brukt.indexOf(nr) >= 0; }
