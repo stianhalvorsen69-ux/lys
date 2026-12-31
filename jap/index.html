@@ -165,7 +165,7 @@ var ROM = 'jap-stian-9e41c07ab2d85f36';
 var SERVERE = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
 var FARGE = ['#ff4fa3', '#35b6ff', '#1fe04b', '#ff7a2b', '#ffd21f', '#a45cff'];
 var erMobil = location.hash === '#mobil';
-var data = { v: 0, lag: [{ n: '', p: 0 }, { n: '', p: 0 }], brukt: [], akt: -1, hint: 0, fasit: false, vant: -1, brett: 0 };
+var data = { v: 0, lag: [{ n: '', p: 0 }, { n: '', p: 0 }], brukt: [], akt: -1, hint: 0, fasit: false, vant: -1 };
 var klar = false, klienter = [], forrige = null, visteP = [], sisteHtml = '';
 
 function el(id) { return document.getElementById(id); }
@@ -173,7 +173,8 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 function lagnavn(i) { return data.lag[i].n || 'Lag ' + (i + 1); }
 function kopi(o) { return JSON.parse(JSON.stringify(o)); }
 function spm(nr) { var k = Math.floor(nr / 5), r = nr % 5, s = KAT[k].s[r]; return { kat: KAT[k].navn, sum: (r + 1) * 100, q: s[0], a: s[1], h: [s[2], s[3]] }; }
-function start() { return data.brett === 1 ? 5 : 0; }      // første kategori på brettet
+var BRETT = 2;                            // hvilket brett som vises: 1 eller 2
+function start() { return (BRETT - 1) * 5; }
 function erBrukt(nr) { return data.brukt.indexOf(nr) >= 0; }
 
 // ---------- TV ----------
@@ -227,9 +228,7 @@ function tegnMobil() {
     h += '<button class="stor til" onclick="tilbake()"' + av + '>Tilbake til brettet</button>';
     h += '<button class="stor" onclick="fjern()"' + av + '>Ingen klarte det: fjern fra brettet</button>';
   } else {
-    h += '<div class="to2" style="margin-bottom:8px">';
-    for (k = 0; k < 2; k++) h += '<button onclick="brett(' + k + ')"' + ((data.brett === 1 ? 1 : 0) === k ? ' style="background:#fff;color:#160a36"' : '') + av + '>Brett ' + (k + 1) + '</button>';
-    h += '</div><div class="mb">';
+    h += '<div class="mb">';
     for (k = start(); k < start() + 5; k++) {
       h += '<div><div class="mk">' + KAT[k].navn + '</div>';
       for (r = 0; r < 5; r++) { nr = k * 5 + r; h += '<button class="mr' + (erBrukt(nr) ? ' brukt' : '') + '" onclick="aapne(' + nr + ')"' + av + '>' + (r + 1) * 100 + '</button>'; }
@@ -249,7 +248,6 @@ function tegn() { if (erMobil) tegnMobil(); else tegnTv(); }
 function endre(f) { var d = kopi(data); f(d); d.v = Math.max(Date.now(), data.v + 1); data = d; husk(); tegn(); send(); }
 function husk() { try { if (erMobil) localStorage.setItem(ROM, JSON.stringify(data)); } catch (e) {} }
 function aapne(nr) { if (document.activeElement) document.activeElement.blur(); forrige = null; endre(function (d) { d.akt = nr; d.hint = 0; d.fasit = false; d.vant = -1; }); window.scrollTo(0, 0); }
-function brett(n) { if (document.activeElement) document.activeElement.blur(); endre(function (d) { d.brett = n; }); }
 function hint(n) { endre(function (d) { d.hint = Math.max(d.hint, n); }); }
 function fasit() { endre(function (d) { d.fasit = true; }); }
 function riktig(i) { var s = spm(data.akt).sum; forrige = kopi(data); endre(function (d) { d.lag[i].p += s; d.vant = i; d.fasit = true; }); }
@@ -261,7 +259,7 @@ function navn(i, t) { endre(function (d) { d.lag[i].n = t; }); }
 function poeng(i, n) { if (document.activeElement) document.activeElement.blur(); endre(function (d) { d.lag[i].p += n; }); }
 function nyttLag() { endre(function (d) { d.lag.push({ n: '', p: 0 }); }); }
 function fjernLag() { if (confirm('Fjerne ' + lagnavn(data.lag.length - 1) + '?')) endre(function (d) { d.lag.pop(); }); }
-function nytt() { if (confirm('Starte på nytt? Poeng og begge brettene nullstilles. Lagnavnene blir stående.')) endre(function (d) { d.brukt = []; d.akt = -1; d.lag.forEach(function (l) { l.p = 0; }); }); }
+function nytt() { if (confirm('Starte på nytt? Poeng og brett nullstilles. Lagnavnene blir stående.')) endre(function (d) { d.brukt = []; d.akt = -1; d.lag.forEach(function (l) { l.p = 0; }); }); }
 
 // ---------- Fullskjerm (bare på TV-en) ----------
 function iFull() { return document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || document.mozFullScreenElement || document.msFullscreenElement; }
