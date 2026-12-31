@@ -75,7 +75,11 @@ body { background: #12082e; color: #fff; font-family: Arial, sans-serif; text-al
 @keyframes dans { from { transform: translateY(0) rotate(-2.5deg); } to { transform: translateY(-4vh) rotate(2.5deg); } }
 
 #full { display: none; position: fixed; right: 1.6vh; bottom: 1.2vh; z-index: 20; height: 4.6vh; padding: 0 1.8vh; font-size: 2vh; line-height: 4.6vh; background: #ffd21f; color: #160a36; cursor: pointer; }
-#full:focus { outline: .4vh solid #fff; }
+#full:focus, #jap:focus { outline: .4vh solid #fff; }
+#jap { display: none; position: fixed; left: 1.6vh; bottom: 1.2vh; z-index: 20; height: 4.6vh; padding: 0 1.8vh; font-size: 2vh; font-weight: bold; line-height: 4.6vh; background: #ffd21f; color: #160a36; text-decoration: none; }
+.faner { display: flex; margin-bottom: 14px; }
+.faner a { flex: 1; padding: 13px 0; font-weight: bold; text-decoration: none; background: #24125a; color: #fff; }
+.faner a.paa { background: #ffd21f; color: #160a36; }
 
 /* ---------- Mobil ---------- */
 #mobil { display: none; max-width: 480px; margin: 0 auto; padding: 36px 14px 20px; }
@@ -94,6 +98,7 @@ button:disabled { opacity: .35; }
 <div id="status">Kobler til...</div>
 <div id="tv"></div>
 <div id="mobil"></div>
+<a id="jap" href="jap/">Jeopardy</a>
 <button id="full" type="button" onclick="fullskjerm()">&#x26F6; Fullskjerm</button>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
@@ -244,7 +249,7 @@ function byggMobil() {
     h += '<div class="spiller"><input id="i' + i + '" maxlength="14" autocomplete="off" placeholder="Navn på spiller ' + (i + 1) + '" oninput="nyttNavn(' + i + ')" disabled>' +
       '<div class="rad"><button class="minus" id="m' + i + '" onclick="endre(' + i + ',-1)"></button><button class="pluss" id="p' + i + '" onclick="endre(' + i + ',1)">+1</button></div></div>';
   }
-  el('mobil').innerHTML = h + '<button id="nytt" onclick="nytt()">Nytt spill</button>';
+  el('mobil').innerHTML = '<div class="faner"><a class="paa" href="#mobil">Dummeste</a><a href="jap/#mobil">Jeopardy</a></div>' + h + '<button id="nytt" onclick="nytt()">Nytt spill</button>';
 }
 
 function hendelse(i, klasse) {
@@ -321,7 +326,7 @@ function visStatus() {
 
 // ---------- Fullskjerm (bare på TV-en) ----------
 function iFull() { return document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || document.mozFullScreenElement || document.msFullscreenElement; }
-function visFull() { el('full').style.display = erMobil || iFull() ? 'none' : 'block'; }
+function visFull() { el('full').style.display = el('jap').style.display = erMobil || iFull() ? 'none' : 'block'; }
 function ikkeFull() { el('full').textContent = 'Fullskjerm støttes ikke her'; }
 function fullskjerm() {
   var d = document.documentElement;

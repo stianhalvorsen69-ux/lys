@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyttårsaftens Jeopardy</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/900.css">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: #12082e; color: #fff; font-family: Arial, sans-serif; text-align: center; }
+#status { position: fixed; top: 6px; right: 14px; font-size: 14px; color: #ffd21f; z-index: 20; }
+
+/* ---------- TV ---------- */
+#tv { position: relative; height: 100%; overflow: hidden; font-family: Unbounded, 'Arial Black', Arial, sans-serif; background: linear-gradient(#12082e, #5a1fa8); }
+#tittel { position: absolute; top: 2vh; left: 0; right: 0; font-size: 4.4vh; line-height: 6vh; color: #ffd21f; }
+#lagrad { position: absolute; top: 9.5vh; left: 2vw; right: 2vw; height: 13vh; display: flex; }
+.lag { flex: 1; min-width: 0; margin: 0 .5vw; background: #160a36; border-bottom: .8vh solid; padding-top: 1.2vh; }
+.lag .ln { font-size: 2.6vh; line-height: 4vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 1vh; }
+.lag .lp { font-size: 4.6vh; line-height: 6vh; color: #ffd21f; }
+.lag.leder { background: #35187c; }
+.lag.pop { animation: pop .7s ease-out; }
+#brett { position: absolute; top: 25vh; left: 2vw; right: 2vw; bottom: 7.5vh; display: flex; }
+.kol { flex: 1; min-width: 0; margin: 0 .5vw; display: flex; flex-direction: column; }
+.kat, .rute { flex: 1; display: flex; align-items: center; justify-content: center; margin-bottom: 1vh; }
+.kat { background: #ffc914; color: #160a36; font-size: 2.5vh; line-height: 1.2; }
+.rute { background: #35187c; color: #ffd21f; font-size: 5.2vh; }
+.rute.brukt { background: #1c0d44; color: transparent; }
+#kort { display: none; position: absolute; top: 25vh; left: 2.5vw; right: 2.5vw; bottom: 7.5vh; background: #160a36; border: .8vh solid #ffc914; flex-direction: column; align-items: center; justify-content: center; padding: 2vh 4vw; }
+#kort.vis { display: flex; animation: inn .5s cubic-bezier(.2,1.3,.4,1); }
+#kinfo { font-size: 2.8vh; color: #ffc914; margin-bottom: 2.5vh; }
+#kspm { line-height: 1.3; }
+.hint { font-family: Arial, sans-serif; font-weight: bold; font-size: 3.6vh; margin-top: 2.2vh; padding: 1.1vh 2.5vh; background: #35b6ff; color: #0b0620; animation: inn .4s ease-out; }
+.hint.to { background: #ff7a2b; }
+#ksvar { font-size: 6vh; line-height: 1.2; color: #160a36; background: #1fe04b; margin-top: 3vh; padding: 1.2vh 4vh; animation: inn .4s ease-out; }
+#kvant { font-size: 3vh; margin-top: 2vh; color: #1fe04b; }
+#kort div:empty { display: none; }
+@keyframes inn { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+@keyframes pop { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.12); } }
+.tvknapp { display: none; position: fixed; bottom: 1.2vh; z-index: 20; height: 4.6vh; padding: 0 1.8vh; font: bold 2vh/4.6vh Arial, sans-serif; background: #ffd21f; color: #160a36; cursor: pointer; border: 0; text-decoration: none; }
+.tvknapp:focus { outline: .4vh solid #fff; }
+#full { right: 1.6vh; } #til { left: 1.6vh; }
+
+/* ---------- Mobil ---------- */
+#mobil { display: none; max-width: 520px; margin: 0 auto; padding: 28px 10px 30px; }
+.faner { display: flex; margin-bottom: 14px; }
+.faner a { flex: 1; padding: 13px 0; font-weight: bold; text-decoration: none; background: #24125a; color: #fff; }
+.faner a.paa { background: #ffd21f; color: #160a36; }
+#mobil button { border: 0; border-radius: 0; font-size: 17px; font-weight: bold; touch-action: manipulation; color: #fff; background: #4b2fa8; }
+#mobil button:active { transform: scale(.96); }
+#mobil button:disabled { opacity: .35; }
+.mb { display: flex; margin: 0 -2px; }
+.mb > div { flex: 1; min-width: 0; margin: 0 2px; }
+.mk { height: 44px; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; background: #ffc914; color: #160a36; margin-bottom: 4px; }
+#mobil .mr { width: 100%; height: 50px; margin-bottom: 4px; color: #ffd21f; }
+#mobil .mr.brukt { background: #1c0d44; color: #75649f; text-decoration: line-through; }
+h2 { font-size: 16px; text-align: left; margin: 18px 0 8px; }
+.ml { display: flex; margin-bottom: 8px; background: #24125a; padding: 8px; align-items: center; border-left: 6px solid; }
+.ml input { flex: 1; min-width: 0; height: 44px; border: 0; border-radius: 0; padding: 0 10px; font-size: 17px; font-weight: bold; background: #fff; color: #111; }
+.ml b { width: 66px; font-size: 18px; color: #ffd21f; }
+.ml .nv { flex: 1; min-width: 0; text-align: left; padding-left: 4px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; }
+#mobil .ml button { width: 44px; height: 44px; margin-left: 5px; }
+#mobil .ml .ja { width: 78px; height: 52px; background: #1fe04b; color: #111; }
+#mobil .ml .nei { width: 78px; height: 52px; background: #ff2d2d; }
+.to2 { display: flex; } .to2 button { flex: 1; height: 50px; margin-right: 8px; } .to2 button:last-child { margin-right: 0; }
+.spm { background: #24125a; padding: 14px; text-align: left; font-size: 20px; font-weight: bold; line-height: 1.35; }
+.spm small { display: block; color: #ffc914; font-size: 14px; margin-bottom: 6px; }
+.spm em { display: block; font-style: normal; color: #1fe04b; margin-top: 10px; }
+#mobil .stor { width: 100%; min-height: 54px; margin-top: 8px; padding: 8px 12px; }
+#mobil .h1 { background: #35b6ff; color: #0b0620; } #mobil .h2 { background: #ff7a2b; color: #0b0620; }
+#mobil .h1.vist, #mobil .h2.vist { opacity: .6; }
+#mobil .fas { background: #1fe04b; color: #111; } #mobil .til { background: #ffd21f; color: #111; }
+</style>
+</head>
+<body>
+<div id="status">Kobler til...</div>
+<div id="tv">
+  <div id="tittel">NYTTÅRSAFTENS JEOPARDY</div>
+  <div id="lagrad"></div>
+  <div id="brett"></div>
+  <div id="kort"><div id="kinfo"></div><div id="kspm"></div><div id="kh1" class="hint"></div><div id="kh2" class="hint to"></div><div id="ksvar"></div><div id="kvant"></div></div>
+</div>
+<div id="mobil"></div>
+<a id="til" class="tvknapp" href="../">Dummeste</a>
+<button id="full" class="tvknapp" type="button" onclick="fullskjerm()">&#x26F6; Fullskjerm</button>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
+<script>
+// ===== SPØRSMÅL: [spørsmål, svar, hint 1, hint 2], fra 100 til 500 poeng =====
+var KAT = [
+  { navn: 'Fest og fyll', s: [
+    ['Hvilken farge har Jägermeister-flaska?', 'Grønn', 'Samme farge som et juletre', 'Du får den når du blander blått og gult'],
+    ['Hva tar man sammen med salt til en tequilashot?', 'Lime (sitron godtas)', 'Det er en frukt', 'Den er sur og grønn, og sitter ofte i en Corona'],
+    ['Hvilken drink lages av vodka og tomatjuice?', 'Bloody Mary', 'Den er kjent som en kur mot bakrus', 'Navnet er en blodig dame'],
+    ['Hvilket land kommer ouzo fra?', 'Hellas', 'Landet har veldig mange øyer', 'Hovedstaden er Athen'],
+    ['Hvilken sprit er det i en espresso martini?', 'Vodka', 'Den er gjennomsiktig', 'Russland er kjent for den']
+  ] },
+  { navn: 'Film og TV', s: [
+    ['Hva heter skolen til Harry Potter?', 'Galtvort', 'Du tar toget dit fra perrong 9 ¾', 'Begynner på «Galt…»'],
+    ['Hvilken by bor familien Simpson i?', 'Springfield', 'Byen har et atomkraftverk', 'Første del er en årstid på engelsk'],
+    ['Hva heter kafeen i «Friends»?', 'Central Perk', 'Navnet er et ordspill på en park', 'Parken ligger midt på Manhattan'],
+    ['Hva heter kjemilæreren i «Breaking Bad»?', 'Walter White', 'Han kaller seg også Heisenberg', 'Etternavnet er en farge på engelsk'],
+    ['Hvem regisserte «Titanic»?', 'James Cameron', 'Han lagde også «Avatar»', 'Fornavnet er det samme som Bond sitt']
+  ] },
+  { navn: 'Typisk norsk', s: [
+    ['Hva heter Norges høyeste fjell?', 'Galdhøpiggen', 'Det ligger i Jotunheimen', 'Det er 2469 meter og slutter på «…piggen»'],
+    ['Hvilken by kalles oljehovedstaden?', 'Stavanger', 'Den ligger i Rogaland', 'Fotballaget heter Viking'],
+    ['Hvilket dyr er i riksvåpenet?', 'Løve', 'Det er et kattedyr', 'Simba er en'],
+    ['Hvilken by brant i 1904 og ble bygd opp i jugendstil?', 'Ålesund', 'Den ligger på Vestlandet', 'Navnet begynner på siste bokstav i alfabetet'],
+    ['Hvor mange kommuner har Norge? Nærmest vinner!', '357', 'Det er flere enn 300', 'Det er mellom 340 og 370']
+  ] },
+  { navn: 'Musikk', s: [
+    ['Hvem sang «Dancing Queen»?', 'ABBA', 'De er fra Sverige', 'De vant Eurovision med «Waterloo»'],
+    ['Hvem vant Eurovision for Norge i 2009?', 'Alexander Rybak', 'Han spilte fele', 'Sangen het «Fairytale»'],
+    ['Hvem sang «Bohemian Rhapsody»?', 'Queen', 'Vokalisten het Freddie', 'Bandnavnet betyr «dronning»'],
+    ['Hvilket band var Kurt Cobain vokalist i?', 'Nirvana', 'De lagde «Smells Like Teen Spirit»', 'Navnet er et ord fra buddhismen'],
+    ['Hvem sang «I Will Always Love You» først?', 'Dolly Parton', 'Det er ikke Whitney Houston', 'Countrydame med stort, blondt hår. Hun sang også «Jolene»']
+  ] },
+  { navn: 'Under dyna', s: [
+    ['Hvilket sexleketøy går på batteri og brummer?', 'Vibrator', 'Mobilen gjør det samme på lydløs', 'Begynner på «Vibr…»'],
+    ['Hva kalles sex med seg selv?', 'Onani', 'Du trenger ingen partner', 'Fem bokstaver, og begynner på O'],
+    ['Hva kalles det når man tenner på føtter?', 'Fotfetisj', 'Det er en type fetisj', 'Kroppsdelen er første del av ordet'],
+    ['På hvilken nettside selger folk frekke bilder på abonnement?', 'OnlyFans', 'Navnet er to engelske ord', 'Siste ord er det samme som «tilhengere»'],
+    ['Hvilket punkt er oppkalt etter legen Gräfenberg?', 'G-punktet', 'Mange menn leter fortsatt', 'Det er én bokstav. Se på navnet til legen']
+  ] }
+];
+// =============================================================================
+var ROM = 'jap-stian-9e41c07ab2d85f36';
+var SERVERE = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+var FARGE = ['#ff4fa3', '#35b6ff', '#1fe04b', '#ff7a2b', '#ffd21f', '#a45cff'];
+var erMobil = location.hash === '#mobil';
+var data = { v: 0, lag: [{ n: '', p: 0 }, { n: '', p: 0 }], brukt: [], akt: -1, hint: 0, fasit: false, vant: -1 };
+var klar = false, klienter = [], forrige = null, visteP = [], sisteKort = -1;
+
+function el(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function lagnavn(i) { return data.lag[i].n || 'Lag ' + (i + 1); }
+function kopi(o) { return JSON.parse(JSON.stringify(o)); }
+function spm(nr) { var k = Math.floor(nr / 5), r = nr % 5, s = KAT[k].s[r]; return { kat: KAT[k].navn, sum: (r + 1) * 100, q: s[0], a: s[1], h: [s[2], s[3]] }; }
+function erBrukt(nr) { return data.brukt.indexOf(nr) >= 0; }
+
+// ---------- TV ----------
+function tegnTv() {
+  var h = '', i, k, r, nr, topp = -1e9;
+  for (i = 0; i < data.lag.length; i++) topp = Math.max(topp, data.lag[i].p);
+  for (i = 0; i < data.lag.length; i++) {
+    var endret = visteP[i] !== undefined && visteP[i] !== data.lag[i].p;
+    h += '<div class="lag' + (topp > 0 && data.lag[i].p === topp ? ' leder' : '') + (endret ? ' pop' : '') + '" style="border-color:' + FARGE[i] + '"><div class="ln">' + esc(lagnavn(i)) + '</div><div class="lp">' + data.lag[i].p + '</div></div>';
+    visteP[i] = data.lag[i].p;
+  }
+  el('lagrad').innerHTML = h;
+  h = '';
+  for (k = 0; k < 5; k++) {
+    h += '<div class="kol"><div class="kat">' + KAT[k].navn + '</div>';
+    for (r = 0; r < 5; r++) { nr = k * 5 + r; h += '<div class="rute' + (erBrukt(nr) ? ' brukt' : '') + '">' + (r + 1) * 100 + '</div>'; }
+    h += '</div>';
+  }
+  el('brett').innerHTML = h;
+  var aapen = data.akt >= 0;
+  el('brett').style.display = aapen ? 'none' : '';
+  if (aapen) {
+    var s = spm(data.akt);
+    sett('kinfo', s.kat + ' · ' + s.sum);
+    sett('kspm', s.q);
+    el('kspm').style.fontSize = (s.q.length > 48 ? 5 : 6.2) + 'vh';
+    sett('kh1', data.hint > 0 ? 'Hint 1: ' + s.h[0] : '');
+    sett('kh2', data.hint > 1 ? 'Hint 2: ' + s.h[1] : '');
+    sett('ksvar', data.fasit ? s.a : '');
+    sett('kvant', data.vant >= 0 && data.lag[data.vant] ? '+' + s.sum + ' til ' + lagnavn(data.vant) : '');
+  }
+  el('kort').className = aapen ? 'vis' : '';
+}
+function sett(id, t) { if (el(id).textContent !== t) el(id).textContent = t; }
+
+// ---------- Mobil ----------
+function tegnMobil() {
+  var a = document.activeElement;
+  if (a && a.tagName === 'INPUT' && data.akt < 0) return;       // ikke forstyrr når du skriver navn
+  var av = klar ? '' : ' disabled', i, k, r, nr;
+  var h = '<div class="faner"><a href="../#mobil">Dummeste</a><a class="paa" href="#mobil">Jeopardy</a></div>';
+  if (data.akt >= 0) {
+    var s = spm(data.akt);
+    h += '<div class="spm"><small>' + s.kat + ' · ' + s.sum + ' poeng</small>' + esc(s.q) + '<em>Svar: ' + esc(s.a) + '</em></div>';
+    h += '<button class="stor h1' + (data.hint > 0 ? ' vist' : '') + '" onclick="hint(1)"' + av + '>' + (data.hint > 0 ? '✓ ' : 'Vis hint 1: ') + esc(s.h[0]) + '</button>';
+    h += '<button class="stor h2' + (data.hint > 1 ? ' vist' : '') + '" onclick="hint(2)"' + (klar && data.hint > 0 ? '' : ' disabled') + '>' + (data.hint > 1 ? '✓ ' : 'Vis hint 2: ') + esc(s.h[1]) + '</button>';
+    h += '<h2>Hvem svarte?</h2>';
+    for (i = 0; i < data.lag.length; i++) h += '<div class="ml" style="border-color:' + FARGE[i] + '"><span class="nv">' + esc(lagnavn(i)) + '</span><b>' + data.lag[i].p + '</b><button class="ja" onclick="riktig(' + i + ')"' + (klar && data.vant < 0 ? '' : ' disabled') + '>+' + s.sum + '</button><button class="nei" onclick="feil(' + i + ')"' + (klar && data.vant < 0 ? '' : ' disabled') + '>−' + s.sum + '</button></div>';
+    h += '<button class="stor" onclick="angre()"' + (klar && forrige ? '' : ' disabled') + '>Angre siste poeng</button>';
+    h += '<button class="stor fas" onclick="fasit()"' + (klar && !data.fasit ? '' : ' disabled') + '>Vis svaret på TV</button>';
+    h += '<button class="stor til" onclick="tilbake()"' + av + '>Tilbake til brettet</button>';
+    h += '<button class="stor" onclick="lukk()"' + av + '>Lukk uten å bruke spørsmålet</button>';
+  } else {
+    h += '<div class="mb">';
+    for (k = 0; k < 5; k++) {
+      h += '<div><div class="mk">' + KAT[k].navn + '</div>';
+      for (r = 0; r < 5; r++) { nr = k * 5 + r; h += '<button class="mr' + (erBrukt(nr) ? ' brukt' : '') + '" onclick="aapne(' + nr + ')"' + av + '>' + (r + 1) * 100 + '</button>'; }
+      h += '</div>';
+    }
+    h += '</div><h2>Lag og poeng</h2>';
+    for (i = 0; i < data.lag.length; i++) h += '<div class="ml" style="border-color:' + FARGE[i] + '"><input maxlength="16" autocomplete="off" placeholder="Lag ' + (i + 1) + '" value="' + esc(data.lag[i].n) + '" oninput="navn(' + i + ',this.value)" onblur="setTimeout(tegn,150)"' + av + '><b id="p' + i + '">' + data.lag[i].p + '</b><button onclick="poeng(' + i + ',-100)"' + av + '>−</button><button onclick="poeng(' + i + ',100)"' + av + '>+</button></div>';
+    h += '<div class="to2"><button onclick="nyttLag()"' + (klar && data.lag.length < 6 ? '' : ' disabled') + '>+ Lag</button><button onclick="fjernLag()"' + (klar && data.lag.length > 2 ? '' : ' disabled') + '>Fjern siste lag</button></div>';
+    h += '<button class="stor til" style="margin-top:24px" onclick="nytt()"' + av + '>Nytt spill</button>';
+  }
+  el('mobil').innerHTML = h;
+}
+function tegn() { if (erMobil) tegnMobil(); else tegnTv(); }
+
+// ---------- Handlinger fra telefonen ----------
+function endre(f) { var d = kopi(data); f(d); d.v = Math.max(Date.now(), data.v + 1); data = d; tegn(); send(); }
+function aapne(nr) { if (document.activeElement) document.activeElement.blur(); forrige = null; endre(function (d) { d.akt = nr; d.hint = 0; d.fasit = false; d.vant = -1; }); window.scrollTo(0, 0); }
+function hint(n) { endre(function (d) { d.hint = Math.max(d.hint, n); }); }
+function fasit() { endre(function (d) { d.fasit = true; }); }
+function riktig(i) { var s = spm(data.akt).sum; forrige = kopi(data); endre(function (d) { d.lag[i].p += s; d.vant = i; d.fasit = true; }); }
+function feil(i) { var s = spm(data.akt).sum; forrige = kopi(data); endre(function (d) { d.lag[i].p -= s; }); }
+function angre() { if (!forrige) return; var f = forrige; forrige = null; endre(function (d) { d.lag = f.lag; d.vant = f.vant; d.fasit = f.fasit; }); }
+function tilbake() { endre(function (d) { if (d.brukt.indexOf(d.akt) < 0) d.brukt.push(d.akt); d.akt = -1; }); }
+function lukk() { endre(function (d) { d.akt = -1; }); }
+function navn(i, t) { endre(function (d) { d.lag[i].n = t; }); }
+function poeng(i, n) { if (document.activeElement) document.activeElement.blur(); endre(function (d) { d.lag[i].p += n; }); }
+function nyttLag() { endre(function (d) { d.lag.push({ n: '', p: 0 }); }); }
+function fjernLag() { if (confirm('Fjerne ' + lagnavn(data.lag.length - 1) + '?')) endre(function (d) { d.lag.pop(); }); }
+function nytt() { if (confirm('Starte på nytt? Poeng og brett nullstilles. Lagnavnene blir stående.')) endre(function (d) { d.brukt = []; d.akt = -1; d.lag.forEach(function (l) { l.p = 0; }); }); }
+
+// ---------- Fullskjerm (bare på TV-en) ----------
+function iFull() { return document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || document.mozFullScreenElement || document.msFullscreenElement; }
+function visFull() { el('full').style.display = el('til').style.display = erMobil || iFull() ? 'none' : 'block'; }
+function ikkeFull() { el('full').textContent = 'Fullskjerm støttes ikke her'; }
+function fullskjerm() {
+  var d = document.documentElement;
+  var f = d.requestFullscreen || d.webkitRequestFullscreen || d.webkitRequestFullScreen || d.mozRequestFullScreen || d.msRequestFullscreen;
+  if (!f) return ikkeFull();
+  try { var p = f.call(d); if (p && p['catch']) p['catch'](ikkeFull); } catch (e) { ikkeFull(); }
+}
+['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(function (n) { document.addEventListener(n, visFull); });
+visFull();
+window.addEventListener('hashchange', function () { location.reload(); });
+
+// ---------- Kobling mellom telefon og TV ----------
+function send() { klienter.forEach(function (k) { if (k.connected) k.publish(ROM, JSON.stringify(data), { retain: true, qos: 1 }); }); }
+function visStatus() {
+  var ok = klienter.some(function (k) { return k.connected; });
+  el('status').innerHTML = ok ? '' : 'Kobler til...';
+  if (!ok && klar) { klar = false; tegn(); }
+}
+if (erMobil) { el('tv').style.display = 'none'; el('mobil').style.display = 'block'; }
+tegn();
+SERVERE.forEach(function (url) {
+  var k = mqtt.connect(url, { reconnectPeriod: 2000, connectTimeout: 8000 });
+  klienter.push(k);
+  k.on('connect', function () {
+    k.subscribe(ROM, { qos: 1 });
+    visStatus();
+    setTimeout(function () { if (!k.connected) return; klar = true; tegn(); if (erMobil && data.v) send(); }, 1500);
+  });
+  k.on('close', visStatus);
+  k.on('error', function () {});
+  k.on('message', function (t, m) {
+    var ny;
+    try { ny = JSON.parse(m.toString()); } catch (e) { return; }
+    if (!ny || !ny.lag || !ny.brukt) return;
+    if (ny.v > data.v) { data = ny; tegn(); }
+    else if (ny.v < data.v && erMobil) send();
+  });
+});
+</script>
+</body>
+</html>
